@@ -1,0 +1,298 @@
+---
+title: "Temporal Upscaling: DLSS vs FSR vs XESS"
+slug: "temporal-upscaling-dlss-vs-fsr-vs-xess"
+type: "comparison"
+lede: "Since 2018, games no longer always display every pixel of the screen: the graphics card calculates fewer pixels, then rebuilds the image using data from previous frames. Here is how DLSS, FSR and XeSS work, where they come from and what they are criticized for."
+description: "A plain-language comparison of temporal upscaling in Nvidia's DLSS, AMD's FSR and Intel's XeSS: how they work, where they come from, their pros and cons, and what players and specialists say."
+category: "rendering-pipeline"
+tags:
+  - "rendering"
+  - "upscaling"
+  - "dlss"
+  - "fsr"
+  - "xess"
+  - "temporal"
+  - "comparison"
+  - "graphics"
+  - "nvidia"
+  - "amd"
+  - "intel"
+  - "ai"
+  - "machine-learning"
+  - "neural-network"
+  - "transformer"
+  - "spatial"
+  - "temporal-feedback"
+  - "motion-vectors"
+  - "vectors"
+  - "jitter"
+difficulty: "beginner"
+author: "ossan-msoili"
+datePublished: 2026-11-29
+dateModified: 2026-11-29
+locale: "en"
+draft: true
+publishStatus: "draft"
+relatedSlugs:
+  - "ai-upscaling"
+  - "temporal-anti-aliasing"
+noindex: false
+contentVersion: "1.0.0"
+subjects:
+  - name: "DLSS"
+    description: "Nvidia's upscaler. A neural network that runs on the Tensor Cores of RTX cards and uses the current low-resolution frame and the previous high-resolution frame to produce the final image."
+    pros:
+      - "Super resolution works on all GeForce RTX cards from the 20 series onward (DLSS 4)"
+      - "Tests by Hardware Unboxed report less blur and more texture detail than DLSS 3"
+      - "Players can force a recent version in a game with the Nvidia app or third-party tools"
+      - "More than 800 supported games"
+    cons:
+      - "Works only on Nvidia RTX cards"
+      - "Some ghosting and distortion around text reported in certain games"
+      - "The transformer model costs about 5% of FPS"
+      - "Some games ship with an old version that players replace themselves"
+  - name: "FSR"
+    description: "AMD's upscaler. A spatial upscaler that uses machine learning to enhance image quality and improve performance."
+    pros:
+      - "The source code of FSR 2 is open"
+      - "Earlier versions work on a wide range of cards"
+      - "FSR 4.1 was extended to Vulkan and APUs, and an AMD driver can replace FSR 3.1 with FSR 4 in compatible games"
+      - "FSR 4 reduces ghosting and improves textures compared with FSR 3"
+      - "FSR 4's Performance mode is usable for texture quality"
+    cons:
+      - "FSR 4 was first limited to Radeon RDNA 4 cards"
+      - "The FSR 4.1 SDK is not fully open"
+      - "Digital Foundry says DLSS 4 remains ahead, and TechSpot finds FSR 4 less sharp than DLSS 4"
+  - name: "XeSS"
+    description: "Intel's upscaler. A neural network that rebuilds details from neighboring pixels and from previous frames adjusted for motion. It has two versions: one for the XMX units of Intel Arc cards, and one for other cards that uses the DP4a instruction."
+    pros:
+      - "Two versions: one for the XMX units of Intel Arc cards and one for other cards that uses the DP4a instruction"
+      - "Public documentation for developers lists the required data"
+      - "More than 200 supported games"
+    cons:
+      - "The DP4a version involves a trade-off between quality and performance, announced by Intel"
+      - "Fewer supported games: more than 200, against more than 800 for DLSS"
+      - "XeSS was not part of ComputerBase's blind test"
+subtopic: rendering
+synonims:
+  - Upscaling temporal
+  - Temporal upscaling
+  - Temporal super resolution
+  - Deep Learning
+  - Super Sampling
+  - Super Resolution
+  - DLSS
+  - Deep Learning Super Sampling
+  - DLSS 2
+  - DLSS 4
+  - DLSS 4.5
+  - FSR
+  - FidelityFX Super Resolution
+  - FSR 2
+  - FSR 3
+  - FSR 4
+  - FSR 4.1
+  - XeSS
+  - Xe Super Sampling
+  - Upscaler
+  - Upscaling IA
+about:
+  - name: "Temporal Upscaling"
+    type: "Thing"
+    sameAs:
+      - "https://gpuopen.com/manuals/fidelityfx_sdk2/techniques/super-resolution-temporal/"
+mentions:
+  - name: "Nvidia - DLSS 2.0: A Big Leap In AI Rendering"
+    type: "Article"
+    sameAs:
+      - "https://www.nvidia.com/en-us/geforce/news/nvidia-dlss-2-0-a-big-leap-in-ai-rendering"
+  - name: "AMD GPUOpen - FidelityFX Super Resolution 2 (temporal)"
+    type: "TechArticle"
+    sameAs:
+      - "https://gpuopen.com/manuals/fidelityfx_sdk2/techniques/super-resolution-temporal/"
+  - name: "AMD GPUOpen - FidelityFX Super Resolution 3.1 (upscaler)"
+    type: "TechArticle"
+    sameAs:
+      - "https://gpuopen.com/manuals/fidelityfx_sdk/techniques/super-resolution-upscaler/"
+  - name: "Intel - What is Intel XeSS and how does it work?"
+    type: "Article"
+    sameAs:
+      - "https://intel.com/content/www/us/en/support/articles/000090031/graphics.html"
+  - name: "Intel - GameDev 2023 presentation on XeSS"
+    type: "TechArticle"
+    sameAs:
+      - "https://game.intel.com/wp-content/uploads/2024/02/GameDev2023_XeSS_v1.pdf"
+  - name: "AnandTech - Intel Architecture Day 2021: XeSS"
+    type: "Article"
+    sameAs:
+      - "https://www.anandtech.com/show/16896/intel-architecture-day-20201-intel-unveils-xess-image-upscaling-technology"
+  - name: "TechSpot / Hardware Unboxed - DLSS 4 vs DLSS 3"
+    type: "Article"
+    sameAs:
+      - "https://www.techspot.com/article/2957-nvidia-dlss-4-vs-dlss-3/"
+  - name: "TechSpot / Hardware Unboxed - FSR 4 at 4K"
+    type: "Article"
+    sameAs:
+      - "https://www.techspot.com/article/2976-amd-fsr4-4k-upscaling/"
+  - name: "TechSpot - DLSS 4.5 vs FSR 4"
+    type: "Article"
+    sameAs:
+      - "https://www.techspot.com/article/3084-nvidia-dlss-45-vs-amd-fsr-4/"
+  - name: "GamersNexus - DLSS 4 image quality (Transformer model)"
+    type: "Article"
+    sameAs:
+      - "https://gamersnexus.net/gpus/fake-frame-image-quality-dlss-4-mfg-4x-nvidia-transformer-model-comparison"
+  - name: "TechPowerUp - DLSS 4 Transformer"
+    type: "Article"
+    sameAs:
+      - "https://techpowerup.com/review/nvidia-dlss-4-transformers-image-quality"
+  - name: "Tom's Hardware - ComputerBase blind test (DLSS 4.5, FSR 4, native)"
+    type: "Article"
+    sameAs:
+      - "https://www.tomshardware.com/pc-components/gpus/nearly-half-of-pc-gamers-prefer-dlss-4-5-over-amds-fsr-and-even-native-rendering-nvidia-scores-clean-sweep-in-blind-test-of-six-titles"
+  - name: "PC Gamer - Poll of over 1,000 gamers (DLSS, FSR, native)"
+    type: "Article"
+    sameAs:
+      - "https://www.pcgamer.com/hardware/graphics-cards/nvidias-dlss-upscaling-beats-amds-fsr-and-plain-old-native-rendering-at-4k-in-a-poll-of-over-1-000-gamers"
+  - name: "TechRadar - FSR 4 according to Digital Foundry"
+    type: "Article"
+    sameAs:
+      - "https://www.techradar.com/computing/gpu/sure-nvidia-dlss-4-is-incredibly-impressive-but-amds-improved-upscaling-tech-could-be-a-real-game-changer"
+  - name: "TechRadar - FSR 4: SDK demo and RDNA 4 exclusivity"
+    type: "Article"
+    sameAs:
+      - "https://www.techradar.com/computing/gpu/watch-out-nvidia-amds-fsr-4-tech-offers-a-big-leap-for-pc-games-but-theres-a-catch"
+  - name: "TechRadar - Replacing FSR 3.1 with FSR 4 through the AMD driver"
+    type: "Article"
+    sameAs:
+      - "https://www.techradar.com/computing/gpu/amds-fsr-4-upscaling-tech-gives-even-more-pc-games-a-free-image-quality-upgrade-but-you-still-need-a-modern-gpu"
+  - name: "TechRadar - Nvidia statistics and the community debate"
+    type: "Article"
+    sameAs:
+      - "https://www.techradar.com/computing/gpu/nvidia-releases-stats-that-prove-dlss-and-frame-generation-are-here-to-stay-sorry-angry-gamers"
+  - name: "Windows Report - FSR 4.1 and AMD's SDK"
+    type: "Article"
+    sameAs:
+      - "https://windowsreport.com/amd-fsr-4-1-goes-official-with-latest-sdk-and-rdna-4-focus/"
+  - name: "ComputerBase - FSR SDK 2.4.0: FSR 4.1 for Vulkan and APUs"
+    type: "Article"
+    sameAs:
+      - "https://www.computerbase.de/news/grafikkarten/fsr-sdk-2-4-0-fsr-4-1-fuer-vulkan-und-apus-kann-in-spiele-eingebaut-werden.100070/"
+  - name: "Wccftech - DLSS, FSR and XeSS: everything you need to know"
+    type: "Article"
+    sameAs:
+      - "https://wccftech.com/roundup/nvidia-dlss-vs-amd-fsr-vs-intel-xess-everything-you-need-to-know/"
+  - name: "Tom's Guide - XeSS 3 vs DLSS 4 (number of supported games)"
+    type: "Article"
+    sameAs:
+      - "https://www.tomsguide.com/computing/laptops/i-tested-intels-xess-3-multi-frame-generation-on-my-core-ultra-x9-388h-laptop-and-nvidia-should-be-worried-about-the-future-of-gaming-laptops"
+  - name: "Tom's Hardware - RPCS3 developers on DLSS 5"
+    type: "Article"
+    sameAs:
+      - "https://www.tomshardware.com/video-games/pc-gaming/rpcs3-emulator-devs-slam-nvidia-dlss-5-as-ai-slop-generator-says-industry-pushing-more-upscalers-and-frame-generation-to-hallucinate-games-and-hide-their-lack-of-optimisation"
+  - name: "Spilled.gg - Borderlands 4 and the fake frames debate"
+    type: "Article"
+    sameAs:
+      - "https://spilled.gg/players-demand-transparency-borderlands-4-fuels-debate-fake-frames-pc-gaming"
+  - name: "PCGamesN - DLSS and FSR in system requirements"
+    type: "Article"
+    sameAs:
+      - "https://www.pcgamesn.com/gaming-hardware/system-requirements-upscaling-feature"
+  - name: "Steam forum - Players discussing DLSS and FSR (1)"
+    type: "DiscussionForumPosting"
+    sameAs:
+      - "https://steamcommunity.com/discussions/forum/11/4406291673455280366"
+  - name: "Steam forum - Players discussing DLSS and FSR (2)"
+    type: "DiscussionForumPosting"
+    sameAs:
+      - "https://steamcommunity.com/discussions/forum/11/595139465034352671"
+  - name: "Tom's Guide - Blind test: DLSS 4.5 vs FSR 4 and native"
+    type: "Article"
+    sameAs:
+      - "https://www.tomsguide.com/computing/gpus/dlss-4-5-wins-big-48-percent-of-gamers-pick-nvidia-over-amd-fsr-and-native-in-blind-gaming-test"
+  - name: "TechRadar - Opinion on DLSS 4.5"
+    type: "Article"
+    sameAs:
+      - "https://www.techradar.com/computing/gpu/i-love-dlss-4-5-but-im-worried-that-it-could-actually-be-bad-news-for-gaming-heres-why"
+  - name: "MakeTechEasier - AI upscaling explained"
+    type: "Article"
+    sameAs:
+      - "https://maketecheasier.com/?p=367349"
+  - name: "Maximum PC - Upscaling Showdown"
+    type: "Article"
+    sameAs:
+      - "https://pocketmags.com/maximum-pc-magazine/february-2024/articles/upscaling-showdown"
+  - name: "Digital Trends - XeSS, Intel's answer to DLSS"
+    type: "Article"
+    sameAs:
+      - "https://digitaltrends.com/computing/intel-xess-is-answer-to-nvidia-dlss-one-big-advantage"
+  - name: "Wccftech - DLSS 4.5 vs FSR 4 Redstone"
+    type: "Article"
+    sameAs:
+      - "https://wccftech.com/nvidia-dlss-4-5-vs-amd-fsr-4-redstone-upscaling/"
+  - name: "Wccftech - FSR 4 according to Digital Foundry"
+    type: "Article"
+    sameAs:
+      - "https://wccftech.com/amd-fsr-4-better-fsr3-dlss-cnn/"
+---
+
+
+## Overview
+
+In recent years, the three major graphics card makers have each released a temporal upscaler: DLSS from Nvidia, FSR from AMD and XeSS from Intel. All of them rely on the same data, and recent tests show that AI-based models have reduced some of the original flaws without removing them all. The discussions mostly focus on quality compared with native rendering, on transparency about how these tools are used, and on game optimization.
+ 
+## What is an upscaler?
+ 
+An upscaler is a tool that produces a high-resolution image from an image that has fewer pixels. Resolution is the number of pixels, the colored dots that make up the image: a 4K screen shows about 8.3 million, four times more than a 1080p screen, and the more pixels there are, the more calculations the graphics card has to do and the fewer frames per second (FPS) the game displays. With an upscaler, the game calculates fewer pixels, then the tool rebuilds the image at the size of the screen, which gives more FPS or makes it possible to turn on costly effects such as ray tracing; the player picks a mode (Quality, Balanced, Performance) that sets how many pixels are actually calculated.
+ 
+## The temporal side
+ 
+The first upscalers, called spatial (DLSS 1, FSR 1), looked only at the current frame. A temporal upscaler also uses previous frames, which gives it more information to rebuild details. To do this, the game engine gives it, for each frame, the low-resolution image, the motion vectors (the direction and distance each area has moved since the previous frame) and a jitter (a very small shift, different for each frame, in the position where the game measures color inside each pixel). If this data is wrong, the image can shake, so developers must provide it correctly.
+ 
+## Origins
+ 
+**2018: DLSS 1 (Nvidia).** DLSS arrives with the GeForce RTX 20 cards. This first version is spatial. It required training the neural network for each game, and Nvidia itself acknowledges that it struggled with moving objects. Few games used it.
+ 
+**March 2020: DLSS 2.0.** Nvidia moves to a temporal approach (which it calls "temporal feedback") and to a single network for all games, with no training for each game. The network runs on the units built for AI on RTX cards, called Tensor Cores, and the model is delivered to players through drivers.
+ 
+**August 2021: XeSS (Intel).** Intel presents XeSS, which combines spatial data (neighboring pixels) and temporal data (motion vectors) in a pre-trained neural network. Two versions are planned: one for the XMX matrix units of Intel Arc cards, and a more general one that uses the DP4a instruction found on many GPUs, including those from competitors.
+ 
+**AMD: from FSR 1 to FSR 4.** FSR 1 was spatial and did not use machine learning. FSR 2 introduces the temporal approach at AMD, with open source code. FSR 4 moves to machine learning and was first limited to Radeon RDNA 4 cards, launched in 2025.
+ 
+**Since 2025: new generations of models.** DLSS 4 replaces the "convolutional" network (CNN) with a "transformer" network; its super resolution works on all GeForce RTX cards from the 20 series onward. DLSS 4.5 continues with a second model of this type. On the AMD side, the FSR SDK 2.2 brings FSR Upscaling 4.1, and SDK 2.4.0 extends it to Vulkan and to processors with integrated graphics (APUs).
+ 
+## The three technologies
+ 
+**DLSS (Nvidia).** DLSS, short for Deep Learning Super Sampling, relies on a neural network, which is a program trained on example images. This network takes the current low-resolution frame and the previous high-resolution frame, then decides pixel by pixel how to produce the final image. It runs on the Tensor Cores of RTX cards and therefore works only on those cards. Nvidia claims a quality comparable to native rendering while calculating between a quarter and half of the pixels: this is a claim from the manufacturer. Since DLSS 4, the network is a "transformer" type, and players can force a recent version of DLSS in a game with the Nvidia app or a third-party tool. Tests by Hardware Unboxed and GamersNexus report less blur with this model, but also some ghosting (trails behind moving objects) in certain games and a cost of about 5% in FPS.
+ 
+**FSR (AMD).** FSR, short for FidelityFX Super Resolution, is published by AMD. FSR 2 is a temporal algorithm whose source code is open. Before FSR 4, it did not use machine learning; FSR 4 does. Earlier versions work on a wide range of cards, while FSR 4 was first limited to Radeon RDNA 4; FSR 4.1 was then extended to Vulkan and APUs, and an AMD driver can replace FSR 3.1 with FSR 4 in compatible games. The FSR 4.1 SDK is not fully open, and according to Windows Report, AMD's Unreal Engine 5 plugin was still at version 4.0.3 when its article was published. Digital Foundry and Hardware Unboxed find that FSR 4 clearly reduces ghosting and improves textures compared with FSR 3; they say DLSS 4 remains ahead.
+ 
+**XeSS (Intel).** XeSS, short for Xe Super Sampling, was presented by Intel in 2021. It also uses a neural network, which rebuilds details from neighboring pixels and from previous frames adjusted for motion. There are two versions: one for the XMX units of Intel Arc cards, and one for other cards that uses the DP4a instruction, with a trade-off between quality and performance announced by Intel. Intel publishes documentation for developers that lists the required data: the low-resolution image, jitter and motion vectors, with depth, exposure and a reactivity mask as options. According to Tom's Guide, more than 200 games support it, compared with more than 800 for DLSS. XeSS was not part of ComputerBase's blind test.
+ 
+## The debates
+ 
+The three tools rely on the same principle, but differ in the hardware they require: DLSS works only on RTX cards, FSR 2 is open and FSR 4 was first limited to Radeon RDNA 4, and XeSS exists in two versions depending on the card. Independent tests show that each new generation reduces some flaws and brings out others: ghosting in Ratchet & Clank with DLSS 4, moiré in Cyberpunk 2077 with DLSS 4.5 but not with FSR 4. Recent models also cost a bit more computing power: about 5% of FPS for DLSS 4, and 276 FPS against 290 for FSR 4.0.2 versus FSR 3.1.5 in an AMD demo. The results therefore depend on the game, the resolution and the mode.
+ 
+Three questions keep coming back. The first: can the rebuilt image be better than native rendering, meaning the image calculated directly at the screen's resolution? Native rendering in modern games often uses TAA, a temporal anti-aliasing that smooths edges by combining several successive frames and can make the image blurry. The second: do studios rely on these tools instead of optimizing their games? Nvidia says that more than 80% of players with an RTX card turn on DLSS and that more than 540 games and apps support it, figures from the manufacturer dating from early 2025. The third: transparency, because the system requirements of games sometimes mix native rendering, upscaling and frame generation. This last technique creates extra frames between two calculated frames; it is different from upscaling, but criticism about latency and "fake frames" (generated frames) often targets it at the same time.
+ 
+## The players' point of view
+ 
+ComputerBase ran a blind test: 4K images, Quality mode, six games. According to Tom's Hardware, 6,747 votes were cast: 48.2% for DLSS 4.5, 24% for native rendering, 15% for FSR 4, and 12.8% saw no difference. PC Gamer mentions more than 1,000 players. Results vary by game: 23% of participants saw no difference between DLSS 4.5 and FSR 4 in Cyberpunk 2077, while the gap was large in Satisfactory and Horizon Forbidden West. In the comments under the Tom's Hardware article, readers criticized the method: the "native" image used TAA, which can blur the image, and they would have liked a comparison with DLAA, the DLSS mode that applies anti-aliasing at native resolution.
+ 
+In two Steam forum discussions, opinions are split (anonymous messages, not representative). Some describe DLSS at 4K as "free" performance, others say that FSR used as simple anti-aliasing at native resolution makes the image flicker in Forspoken, and one user notes that some games, such as Red Dead Redemption 2, ship with an old version of DLSS that players replace themselves. Others reject any upscaling and describe artifacts, flickering, ghosting or blur in the Balanced and Performance modes.
+ 
+TechRadar describes an r/pcmasterrace community split between those who like these tools and those who reject them. Players of Borderlands 4 asked for system requirements that separate native rendering, upscaling and frame generation.
+ 
+## The specialists' point of view
+ 
+Hardware Unboxed writes that for about ten years TAA has lowered texture quality, and that DLSS 4, even in Performance mode, often beats native rendering on blur and textures. Its tests also find regressions: ghosting in Ratchet & Clank, and wires and bridges in Cyberpunk 2077 that are more stable with the higher internal resolution of DLSS 3 Quality. GamersNexus also sees better-than-native quality in games that force TAA, but not in every scene, with distortion around text, and concludes that the change of model is not an improvement in every respect. TechPowerUp finds better temporal stability with the transformer model, for example on laser sights, which left trails with the CNN.
+ 
+For FSR 4, Digital Foundry observes, according to TechRadar's summary, less ghosting and better stability at long distances than FSR 3, and says the DLSS 4 transformer model remains ahead. Hardware Unboxed finds FSR 4's Performance mode usable for texture quality, which was not the case with earlier versions. TechSpot finds FSR 4 less sharp than DLSS 4 and DLSS 4.5.
+ 
+On the place of these tools in development, opinions differ. The developers of the RPCS3 emulator say the industry is pushing upscalers and frame generation to hide a lack of optimization, in a harsh message about DLSS 5, another Nvidia feature. A TechRadar editorialist shares the fear that studios will see these tools as a quick fix, but says the responsibility for optimization lies with developers and publishers, not with Nvidia. PCGamesN argues in an opinion piece that these tools do not belong in system requirements.
+
+## Verdict
+ 
+A temporal upscaler makes the game calculate an image with fewer pixels than the screen, then rebuilds it from the current frame and the previous frames. The main gain is a higher number of frames per second, or the ability to turn on costly effects. The known limits are visual flaws (ghosting, flickering, local blur) and a dependence on hardware and on how well it is built into the game.
+
+
