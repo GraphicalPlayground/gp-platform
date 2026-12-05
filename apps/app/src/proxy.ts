@@ -2,13 +2,20 @@
 // For more information, see https://graphical-playground/legal
 // mailto:support AT graphical-playground DOT com
 
+import { NextResponse } from 'next/server';
 import { clerkMiddleware } from '@clerk/nextjs/server';
+import { SeoRobots } from '@gp/seo/robots';
 
 /**
- * @brief Middleware for handling authentication and authorization using Clerk.
- * @details Now the middleware is resource based, forcing us to move the verification of the user to the layouts.
+ * @brief Runs Clerk authentication and marks app responses as non-indexable.
  */
-export default clerkMiddleware();
+export default clerkMiddleware(() => {
+  const response = NextResponse.next();
+
+  Object.entries(SeoRobots.noIndexHeaders()).forEach(([key, value]) => response.headers.set(key, value));
+
+  return response;
+});
 
 /**
  * @brief Configuration for the Clerk middleware.

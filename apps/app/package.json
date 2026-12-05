@@ -20,6 +20,7 @@
     "clsx": "2.1.1",
     "framer-motion": "12.40.0",
     "next": "16.2.7",
+    "next-intl": "^4.16.2",
     "react": "19.2.4",
     "react-aria-components": "1.17.0",
     "react-dom": "19.2.4",

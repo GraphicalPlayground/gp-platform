@@ -1,0 +1,93 @@
+/**
+ * Copyright (c) - Graphical Playground. All rights reserved.
+ * For more information, see https://graphical-playground/legal
+ * mailto:support AT graphical-playground DOT com
+ */
+
+.page {
+  --gp-color-accent-primary: var(--gp-color-purple-7);
+  --gp-color-text-emphasized: var(--gp-color-purple-6);
+  --gp-icon-background-default: var(--gp-color-purple-0);
+  --gp-icon-color-default: var(--gp-color-purple-5);
+  --gp-button-primary-bg-color-rest: var(--gp-color-purple-6);
+  --gp-button-primary-bg-color-hover: color-mix(in srgb, var(--gp-color-purple-6), #000 16%);
+  --gp-button-primary-bg-color-active:
+    linear-gradient(0deg, rgba(0, 0, 0, 0.24) 0%, rgba(0, 0, 0, 0.24) 100%), var(--gp-color-purple-6);
+  --gp-button-primary-border-color-active: var(--gp-color-purple-7);
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  block-size: 100dvh;
+  min-block-size: 0;
+  overflow: hidden;
+}
+
+:global(.dark) .page,
+:global([data-theme='dark']) .page {
+  --gp-color-accent-primary: var(--gp-color-purple-3);
+  --gp-color-text-emphasized: var(--gp-color-purple-2);
+  --gp-icon-background-default: var(--gp-color-purple-8);
+  --gp-icon-color-default: var(--gp-color-purple-2);
+  --gp-button-primary-bg-color-rest: var(--gp-color-purple-5);
+  --gp-button-primary-bg-color-hover: color-mix(in srgb, var(--gp-color-purple-5), #000 16%);
+  --gp-button-primary-bg-color-active:
+    linear-gradient(0deg, rgba(0, 0, 0, 0.24) 0%, rgba(0, 0, 0, 0.24) 100%), var(--gp-color-purple-5);
+  --gp-button-primary-border-color-active: var(--gp-color-purple-6);
+}
+
+.layout {
+  display: flex;
+  flex: 1;
+  min-block-size: 0;
+  overflow: hidden;
+  position: relative;
+}
+
+.content {
+  flex: 1;
+  min-inline-size: 0;
+  min-block-size: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--gp-size-24);
+}
+
+.pagePlaceholder {
+  display: grid;
+  gap: var(--gp-size-12);
+  justify-items: start;
+  margin-inline: auto;
+  max-inline-size: 72rem;
+  padding-block: clamp(var(--gp-size-32), 8vh, var(--gp-size-96));
+  width: 100%;
+}
+
+.placeholderEyebrow {
+  color: var(--gp-color-text-muted);
+  font-family: var(--gp-monospace-font-family, monospace);
+  font-size: var(--gp-text-size-100, 0.75rem);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.placeholderTitle {
+  color: var(--gp-color-text-default);
+  font-size: clamp(2rem, 5vw, 3rem);
+  line-height: 1.1;
+}
+
+.placeholderDescription {
+  color: var(--gp-color-text-muted);
+  font-size: var(--gp-text-size-200, 0.875rem);
+  line-height: 1.6;
+}
+
+@media (max-width: 48rem) {
+  .content {
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+}

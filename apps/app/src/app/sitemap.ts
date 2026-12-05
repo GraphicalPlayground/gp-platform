@@ -4,7 +4,7 @@
 
 import type { MetadataRoute } from 'next';
 import { SeoSitemap } from '@gp/seo/sitemap';
-import { Urls } from '@gp/seo/utils';
+import { APP_BASE_URL, APP_SLUG } from '@/config/app-config';
 
 /**
  * @brief Generates the sitemap for the website. Always empty: `app` is a private, authenticated
@@ -12,5 +12,5 @@ import { Urls } from '@gp/seo/utils';
  * @returns An object representing the sitemap entries.
  */
 export default function sitemap(): MetadataRoute.Sitemap {
-  return SeoSitemap.for('app', Urls.SubDomain('app')).build([]);
+  return SeoSitemap.for(APP_SLUG, APP_BASE_URL).build([]);
 }

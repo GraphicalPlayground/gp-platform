@@ -3,6 +3,7 @@
 // mailto:support AT graphical-playground DOT com
 
 import type { NextConfig } from 'next';
+import createNextIntlPlugin from 'next-intl/plugin';
 
 const allowedDevOrigins = process.env['ALLOWED_DEV_ORIGINS']
   ? process.env['ALLOWED_DEV_ORIGINS'].split(',').map((ip) => ip.trim())
@@ -12,6 +13,12 @@ const nextConfig: NextConfig = {
   allowedDevOrigins,
   compress: true,
   pageExtensions: ['js', 'jsx', 'md', 'mdx', 'ts', 'tsx'],
+  async redirects() {
+    return [
+      { source: '/gp-engine', destination: '/gp-studios', permanent: true },
+      { source: '/catalog', destination: '/technical-lessons', permanent: true }
+    ];
+  },
   images: {
     dangerouslyAllowLocalIP: true
   },
@@ -28,4 +35,6 @@ const nextConfig: NextConfig = {
   }
 };
 
-export default nextConfig;
+const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts');
+
+export default withNextIntl(nextConfig);

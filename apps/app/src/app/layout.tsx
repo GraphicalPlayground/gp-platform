@@ -6,8 +6,11 @@ import React from 'react';
 import type { Metadata } from 'next';
 import { ClerkProvider } from '@clerk/nextjs';
 import { auth } from '@clerk/nextjs/server';
+import { NextIntlClientProvider } from 'next-intl';
+import { getLocale, getMessages } from 'next-intl/server';
 import { SeoMetadata } from '@gp/seo/metadata';
 import { Urls } from '@gp/seo/utils';
+import { AppShell } from '@/components/app-shell/app-shell';
 
 import './globals.css';
 
@@ -24,10 +27,17 @@ export const metadata: Metadata = SeoMetadata.for('app', { baseUrl: Urls.SubDoma
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   await auth.protect();
 
+  const locale = await getLocale();
+  const messages = await getMessages();
+
   return (
-    <html lang='en' className='h-full antialiased scroll-smooth'>
+    <html className='h-full antialiased scroll-smooth' lang={locale}>
       <body className='min-h-full flex flex-col scroll-smooth'>
-        <ClerkProvider>{children}</ClerkProvider>
+        <ClerkProvider>
+          <NextIntlClientProvider locale={locale} messages={messages}>
+            <AppShell>{children}</AppShell>
+          </NextIntlClientProvider>
+        </ClerkProvider>
       </body>
     </html>
   );

@@ -1,0 +1,36 @@
+/**
+ * Copyright (c) - Graphical Playground. All rights reserved.
+ * For more information, see https://graphical-playground/legal
+ * mailto:support AT graphical-playground DOT com
+ */
+
+.slider {
+  display: grid;
+  gap: var(--gp-size-16);
+  grid-auto-columns: calc((100% - var(--gp-size-32)) / 3);
+  grid-auto-flow: column;
+  min-inline-size: 0;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  padding-block-end: var(--gp-size-8);
+  scroll-snap-type: inline mandatory;
+  scrollbar-color: var(--gp-color-border-muted) transparent;
+  scrollbar-width: thin;
+}
+
+.slide {
+  min-inline-size: 0;
+  scroll-snap-align: start;
+}
+
+@media (max-width: 1100px) {
+  .slider {
+    grid-auto-columns: calc((100% - var(--gp-size-16)) / 2);
+  }
+}
+
+@media (max-width: 480px) {
+  .slider {
+    grid-auto-columns: 100%;
+  }
+}

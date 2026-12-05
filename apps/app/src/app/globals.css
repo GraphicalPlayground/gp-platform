@@ -4,7 +4,7 @@
  * mailto:support AT graphical-playground DOT com
  */
 
-@import 'tailwindcss';
+@import '@gp/ui/css';
 
 * {
   box-sizing: border-box;

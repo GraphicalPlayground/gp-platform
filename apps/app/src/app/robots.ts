@@ -4,7 +4,7 @@
 
 import type { MetadataRoute } from 'next';
 import { SeoRobots } from '@gp/seo/robots';
-import { Urls } from '@gp/seo/utils';
+import { APP_BASE_URL, APP_SLUG } from '@/config/app-config';
 
 /**
  * @brief This function generates the robots.txt content for the website.
@@ -12,7 +12,5 @@ import { Urls } from '@gp/seo/utils';
  * @returns An object representing the robots.txt rules and sitemap location.
  */
 export default function robots(): MetadataRoute.Robots {
-  return SeoRobots.for('app', {
-    baseUrl: Urls.SubDomain('app')
-  }).toMetadataRoute();
+  return SeoRobots.for(APP_SLUG, { baseUrl: APP_BASE_URL }).toMetadataRoute();
 }
