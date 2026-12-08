@@ -4,10 +4,36 @@
  * mailto:support AT graphical-playground DOT com
  */
 
-@import 'tailwindcss';
+@import '@gp/ui/css';
+
+:root {
+  --gp-font-sans: var(--gp-font-stack-sans-serif);
+  --gp-font-mono: var(--gp-font-stack-monospace);
+
+  --app-accent-rgb: 236, 255, 119;
+  --app-accent: #ecff77;
+  --app-accent-10: rgba(var(--app-accent-rgb), 0.14);
+  --app-accent-20: rgba(var(--app-accent-rgb), 0.26);
+  --app-accent-35: rgba(var(--app-accent-rgb), 0.42);
+  --app-accent-60: rgba(var(--app-accent-rgb), 0.65);
+  --app-accent-85: rgba(var(--app-accent-rgb), 0.85);
+  --app-accent-ink: #191f1b;
+  --app-accent-border: rgba(25, 31, 27, 0.22);
+
+  --gp-button-primary-bg-color-rest: var(--app-accent);
+  --gp-button-primary-bg-color-hover: var(--app-accent-85);
+  --gp-button-primary-bg-color-active: var(--app-accent-60);
+  --gp-button-primary-border-color-rest: var(--app-accent-border);
+  --gp-button-primary-border-color-hover: var(--gp-color-gray-8);
+  --gp-button-primary-border-color-active: var(--gp-color-gray-9);
+  --gp-button-primary-fg-color-rest: var(--app-accent-ink);
+  --gp-navlist-active-indicator-color: var(--app-accent-ink);
+}
 
 * {
   box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+}
+
+body {
+  font-family: var(--gp-body-font-family);
 }

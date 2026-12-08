@@ -1,0 +1,16 @@
+{
+  "id": "lesson-dot-and-cross-products",
+  "slug": "dot-and-cross-products",
+  "title": "Dot & Cross Products in Shading",
+  "order": 2,
+  "estimatedMinutes": 25,
+  "difficulty": "beginner",
+  "tags": ["Math", "Linear Algebra", "Lighting", "GLSL"],
+  "summary": "Use projections and perpendicular vectors to power Lambertian lighting, backface culling, and tangent frames.",
+  "status": "in-progress",
+  "resume": "## Lesson Overview\n\nTwo operations power almost every lighting and visibility test in real-time rendering: the **dot product** (`dot(a, b)`) and the **cross product** (`cross(a, b)`).\n\n### Key Concepts\n\n1. **Cosine Alignment (Dot Product):** Measure how much a surface normal `N` faces a light direction `L` (`max(dot(N, L), 0.0)`).\n2. **Plane & Triangle Winding (Cross Product):** Derive a surface normal perpendicular to two triangle edges and detect front-facing geometry.\n3. **Gram-Schmidt Orthogonalization:** Re-align perturbed normal-map tangent frames in fragment shaders.\n\n### Shader Preview\n\n```glsl\nfloat ndotl = max(dot(normalize(vNormal), normalize(uLightDir)), 0.0);\nvec3 diffuse = uAlbedo * ndotl;\n```\n\n> **Placeholder Note:** Loaded from `dot-and-cross-products.json` (`resume` field). Interactive vector projection sliders will launch from **Start lesson**.",
+  "resources": [
+    { "label": "Real-Time Rendering, 4th Ed. - Ch. 4 Transforms", "type": "reference" },
+    { "label": "Lambertian Diffuse Breakdown", "type": "doc", "url": "https://docs.graphical-playground.com" }
+  ]
+}

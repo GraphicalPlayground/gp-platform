@@ -1,0 +1,280 @@
+/**
+ * Copyright (c) - Graphical Playground. All rights reserved.
+ * For more information, see https://graphical-playground/legal
+ * mailto:support AT graphical-playground DOT com
+ */
+
+.viewerRoot {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gp-size-20);
+}
+
+.headerBlock {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gp-size-8);
+}
+
+.detailGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--gp-size-24);
+  align-items: start;
+}
+
+@media screen and (min-width: 64rem) {
+  .detailGrid {
+    grid-template-columns: minmax(0, 1.85fr) minmax(270px, 1fr);
+  }
+}
+
+.mainColumn {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gp-size-16);
+  min-width: 0;
+}
+
+.tagsBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--gp-size-6);
+  padding: var(--gp-size-12) var(--gp-size-16);
+}
+
+.contentCard {
+  overflow: hidden;
+}
+
+.contentBody {
+  padding: var(--gp-size-24);
+}
+
+@media screen and (min-width: 48rem) {
+  .contentBody {
+    padding: var(--gp-size-28) var(--gp-size-32);
+  }
+}
+
+.resumeFade {
+  animation: resumeFadeIn 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes resumeFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.resourcesSection {
+  padding: var(--gp-size-16) var(--gp-size-24);
+  border-block-start: var(--gp-border-width-thin) solid var(--gp-color-border-muted);
+  background-color: var(--gp-color-canvas-muted);
+  display: flex;
+  flex-direction: column;
+  gap: var(--gp-size-8);
+}
+
+@media screen and (min-width: 48rem) {
+  .resourcesSection {
+    padding: var(--gp-size-20) var(--gp-size-32);
+  }
+}
+
+.resourcesHeading {
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.resourcesList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gp-size-6);
+}
+
+.resourceItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gp-size-12);
+}
+
+.sideColumn {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gp-size-16);
+}
+
+@media screen and (min-width: 64rem) {
+  .sideColumn {
+    position: sticky;
+    top: var(--gp-size-24);
+  }
+}
+
+.sideCard {
+  padding: var(--gp-size-16) var(--gp-size-20);
+  display: flex;
+  flex-direction: column;
+  gap: var(--gp-size-8);
+}
+
+.timeRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gp-size-8);
+}
+
+.timeLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gp-size-8);
+  font-size: var(--gp-text-size-100);
+  color: var(--gp-color-text-muted);
+}
+
+.timeIconBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--gp-size-28);
+  height: var(--gp-size-28);
+  border-radius: var(--gp-border-radius-small);
+  background-color: var(--app-accent-35);
+  color: var(--app-accent-ink);
+  flex-shrink: 0;
+}
+
+.timeValue {
+  font-family: var(--gp-font-stack-monospace);
+  font-size: var(--gp-text-size-200);
+  font-weight: var(--gp-text-weight-semibold);
+  color: var(--gp-color-text-default);
+}
+
+.lessonsBox {
+  overflow: hidden;
+}
+
+.lessonsHeader {
+  padding: var(--gp-size-12) var(--gp-size-16);
+  border-block-end: var(--gp-border-width-thin) solid var(--gp-color-border-muted);
+  background-color: var(--gp-color-canvas-muted);
+}
+
+.lessonsList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.lessonItem {
+  border-block-start: var(--gp-border-width-thin) solid var(--gp-color-border-muted);
+}
+
+.lessonItem:first-child {
+  border-block-start: 0;
+}
+
+.lessonButton {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gp-size-12);
+  padding: var(--gp-size-12) var(--gp-size-16);
+  border: 0;
+  background-color: var(--gp-color-canvas-default);
+  color: var(--gp-color-text-default);
+  text-align: left;
+  font-size: var(--gp-text-size-100);
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+
+.lessonButton:hover {
+  background-color: var(--app-accent-10);
+}
+
+.lessonButtonActive {
+  background-color: var(--app-accent-10);
+  font-weight: var(--gp-text-weight-semibold);
+}
+
+.lessonButtonActive::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block: 0;
+  width: 3px;
+  background-color: var(--app-accent);
+  border-inline-end: var(--gp-border-width-thin) solid var(--app-accent-border);
+}
+
+.lessonLeft {
+  display: flex;
+  align-items: center;
+  gap: var(--gp-size-12);
+  min-width: 0;
+}
+
+.lessonNumber {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--gp-size-24);
+  height: var(--gp-size-24);
+  border-radius: var(--gp-border-radius-full);
+  border: var(--gp-border-width-thin) solid var(--gp-color-border-subtle);
+  background-color: var(--gp-color-canvas-muted);
+  font-family: var(--gp-font-stack-monospace);
+  font-size: 0.75rem;
+  font-weight: var(--gp-text-weight-medium);
+  color: var(--gp-color-text-muted);
+  flex-shrink: 0;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease;
+}
+
+.lessonButtonActive .lessonNumber {
+  background-color: var(--app-accent);
+  border-color: var(--app-accent-border);
+  color: var(--app-accent-ink);
+  font-weight: var(--gp-text-weight-semibold);
+}
+
+.lessonItemTitle {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lessonDuration {
+  font-family: var(--gp-font-stack-monospace);
+  font-size: 0.75rem;
+  color: var(--gp-color-text-muted);
+  flex-shrink: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .resumeFade {
+    animation: none;
+  }
+
+  .lessonButton,
+  .lessonNumber {
+    transition: none;
+  }
+}

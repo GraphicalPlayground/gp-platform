@@ -2,12 +2,13 @@
 // For more information, see https://graphical-playground/legal
 // mailto:support AT graphical-playground DOT com
 
-import React from 'react';
+import { redirect } from 'next/navigation';
 
 /**
  * @brief Principal home page of the main application.
- * @returns A JSX page displaying the home page content.
+ * @returns Redirects to the learning catalog.
  */
 export default function HomePage() {
-  return <div>HomePage</div>;
+  // TODO: Replace this redirect with the Dashboard page once it is implemented.
+  redirect('/catalog');
 }

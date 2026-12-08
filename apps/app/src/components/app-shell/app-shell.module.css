@@ -1,0 +1,181 @@
+/**
+ * Copyright (c) - Graphical Playground. All rights reserved.
+ * For more information, see https://graphical-playground/legal
+ * mailto:support AT graphical-playground DOT com
+ */
+
+.shell {
+  min-height: 100dvh;
+  background-color: var(--gp-color-canvas-default);
+  color: var(--gp-color-text-default);
+}
+
+.mobileBar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gp-size-12);
+  padding: var(--gp-size-12) var(--gp-size-16);
+  background-color: var(--gp-color-canvas-default);
+  border-block-end: var(--gp-border-width-thin) solid var(--gp-color-border-muted);
+}
+
+@media screen and (min-width: 64rem) {
+  .mobileBar {
+    display: none;
+  }
+}
+
+.mobileToggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--gp-size-36);
+  height: var(--gp-size-36);
+  border: var(--gp-border-width-thin) solid var(--gp-color-border-muted);
+  border-radius: var(--gp-border-radius-medium);
+  background-color: var(--gp-color-canvas-default);
+  color: var(--gp-color-text-default);
+  cursor: pointer;
+}
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 35;
+  background-color: rgba(25, 31, 27, 0.3);
+}
+
+@media screen and (min-width: 64rem) {
+  .backdrop {
+    display: none;
+  }
+}
+
+.sidebar {
+  position: fixed;
+  inset-block: 0;
+  inset-inline-start: 0;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  width: 240px;
+  height: 100dvh;
+  background-color: var(--gp-color-canvas-muted);
+  border-inline-end: var(--gp-border-width-thin) solid var(--gp-color-border-muted);
+  transform: translateX(-100%);
+  transition: transform 180ms ease;
+}
+
+.sidebarOpen {
+  transform: translateX(0);
+}
+
+@media screen and (min-width: 64rem) {
+  .sidebar {
+    transform: none;
+  }
+}
+
+.sidebarHeader {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gp-size-8);
+  padding: var(--gp-size-16);
+  border-block-end: var(--gp-border-width-thin) solid var(--gp-color-border-muted);
+}
+
+.brandLink {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gp-size-8);
+  text-decoration: none;
+  color: var(--gp-color-text-default);
+  font-family: var(--gp-heading-font-family);
+  font-size: 0.875rem;
+  font-weight: var(--gp-text-weight-semibold);
+  min-width: 0;
+}
+
+.closeButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--gp-size-28);
+  height: var(--gp-size-28);
+  border: 0;
+  border-radius: var(--gp-border-radius-small);
+  background: transparent;
+  color: var(--gp-color-text-muted);
+  cursor: pointer;
+}
+
+@media screen and (min-width: 64rem) {
+  .closeButton {
+    display: none;
+  }
+}
+
+.sidebarBody {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--gp-size-12) var(--gp-size-12) var(--gp-size-16) 0;
+}
+
+.sidebarBody :global([aria-current='page']) {
+  background-color: var(--app-accent-20);
+  border-radius: var(--gp-border-radius-medium);
+  color: var(--app-accent-ink);
+}
+
+.sidebarFooter {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gp-size-8);
+  padding: var(--gp-size-12) var(--gp-size-16);
+  border-block-start: var(--gp-border-width-thin) solid var(--gp-color-border-muted);
+  background-color: var(--gp-color-canvas-subtle);
+}
+
+.signInLink {
+  font-size: var(--gp-text-size-100);
+  font-weight: var(--gp-text-weight-medium);
+  color: var(--gp-color-text-link-rest);
+  text-decoration: none;
+}
+
+.signInLink:hover {
+  text-decoration: underline;
+}
+
+.main {
+  min-width: 0;
+}
+
+@media screen and (min-width: 64rem) {
+  .main {
+    margin-inline-start: 240px;
+  }
+}
+
+.mainInner {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding: var(--gp-size-24) var(--gp-size-20) var(--gp-size-48);
+}
+
+@media screen and (min-width: 48rem) {
+  .mainInner {
+    padding: var(--gp-size-28) var(--gp-size-32) var(--gp-size-64);
+  }
+}

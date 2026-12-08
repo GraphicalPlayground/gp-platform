@@ -1,0 +1,48 @@
+/**
+ * Copyright (c) - Graphical Playground. All rights reserved.
+ * For more information, see https://graphical-playground/legal
+ * mailto:support AT graphical-playground DOT com
+ */
+
+.viewer {
+  width: 100%;
+}
+
+.codeBlock {
+  border: var(--gp-border-width-thin) solid var(--gp-color-border-muted);
+  border-radius: var(--gp-border-radius-medium);
+  overflow: hidden;
+  background-color: var(--gp-color-canvas-subtle);
+}
+
+.codeHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--gp-size-8) var(--gp-size-16);
+  border-block-end: var(--gp-border-width-thin) solid var(--gp-color-border-muted);
+  background-color: var(--gp-color-canvas-muted);
+}
+
+.codeLang {
+  font-family: var(--gp-font-stack-monospace);
+  font-size: 0.75rem;
+  color: var(--gp-color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.codePre {
+  margin: 0 !important;
+  padding: var(--gp-size-16) !important;
+  border-radius: 0 !important;
+  background-color: transparent !important;
+  overflow-x: auto;
+  line-height: 1.55;
+}
+
+.rule {
+  border: 0;
+  border-block-start: var(--gp-border-width-thin) solid var(--gp-color-border-muted);
+  margin-block: var(--gp-size-24);
+}

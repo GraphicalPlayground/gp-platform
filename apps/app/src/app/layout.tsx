@@ -22,10 +22,13 @@ export const metadata: Metadata = SeoMetadata.for('app', { baseUrl: Urls.SubDoma
  * @returns The root layout component.
  */
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  await auth.protect();
+  // TODO: Restore unconditional `await auth.protect()` once local Clerk sign-in is wired up.
+  if (process.env['NODE_ENV'] === 'production') {
+    await auth.protect();
+  }
 
   return (
-    <html lang='en' className='h-full antialiased scroll-smooth'>
+    <html className='h-full antialiased scroll-smooth' lang='en'>
       <body className='min-h-full flex flex-col scroll-smooth'>
         <ClerkProvider>{children}</ClerkProvider>
       </body>

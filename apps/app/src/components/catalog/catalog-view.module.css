@@ -1,0 +1,458 @@
+/**
+ * Copyright (c) - Graphical Playground. All rights reserved.
+ * For more information, see https://graphical-playground/legal
+ * mailto:support AT graphical-playground DOT com
+ */
+
+.catalogRoot {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gp-size-20);
+}
+
+.headerRow {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gp-size-12);
+}
+
+@media screen and (min-width: 48rem) {
+  .headerRow {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.searchWrap {
+  position: relative;
+  width: 100%;
+}
+
+@media screen and (min-width: 48rem) {
+  .searchWrap {
+    width: 19rem;
+    flex-shrink: 0;
+  }
+}
+
+.searchClearBtn {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-end: var(--gp-size-6);
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--gp-size-24);
+  height: var(--gp-size-24);
+  border: 0;
+  border-radius: var(--gp-border-radius-small);
+  background: transparent;
+  color: var(--gp-color-text-muted);
+  cursor: pointer;
+}
+
+.filterToolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gp-size-12);
+  padding: var(--gp-size-12) var(--gp-size-16);
+}
+
+.filterGroup {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--gp-size-8);
+}
+
+.countMeta {
+  font-family: var(--gp-font-stack-monospace);
+  font-size: 0.75rem;
+  color: var(--gp-color-text-muted);
+}
+
+.mainGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--gp-size-24);
+  align-items: start;
+}
+
+@media screen and (min-width: 64rem) {
+  .mainGrid {
+    grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr);
+  }
+}
+
+.tracksColumn {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gp-size-20);
+  min-width: 0;
+}
+
+.folderCard {
+  border: var(--gp-border-width-thin) solid var(--gp-color-border-muted);
+  border-radius: 12px;
+  background-color: var(--gp-color-canvas-default);
+  overflow: hidden;
+  transition:
+    border-color 180ms ease,
+    box-shadow 220ms ease;
+}
+
+.folderCard:hover,
+.folderCardOpen {
+  border-color: #8c959f;
+  box-shadow: 0 6px 20px rgba(25, 31, 27, 0.045);
+}
+
+.folderHeaderBtn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gp-size-16);
+  padding: var(--gp-size-20) var(--gp-size-24);
+  border: 0;
+  background-color: var(--gp-color-canvas-default);
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 160ms ease;
+}
+
+.folderHeaderBtn:hover,
+.folderCardOpen .folderHeaderBtn {
+  background-color: var(--app-accent-10);
+}
+
+.folderIdentity {
+  display: flex;
+  align-items: center;
+  gap: var(--gp-size-16);
+  flex: 1;
+  min-width: 0;
+}
+
+.folderIconBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--gp-size-44);
+  height: var(--gp-size-44);
+  border-radius: 10px;
+  border: var(--gp-border-width-thin) solid var(--app-accent-border);
+  background-color: var(--app-accent-20);
+  color: var(--app-accent-ink);
+  flex-shrink: 0;
+  transition:
+    background-color 200ms ease,
+    transform 200ms ease;
+}
+
+.folderCardOpen .folderIconBadge {
+  background-color: var(--app-accent);
+}
+
+.folderTitleGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+
+.trackTitleRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--gp-size-8);
+}
+
+.trackTitle {
+  font-size: 1.125rem !important;
+  font-weight: 600 !important;
+  line-height: 1.3 !important;
+}
+
+.folderRightMeta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gp-size-12);
+  flex-shrink: 0;
+}
+
+.folderStatsPill {
+  display: none;
+  padding: 4px var(--gp-size-12);
+  border-radius: var(--gp-border-radius-full);
+  border: var(--gp-border-width-thin) solid var(--gp-color-border-muted);
+  background-color: var(--gp-color-canvas-muted);
+  font-family: var(--gp-font-stack-monospace);
+  font-size: 0.75rem;
+  color: var(--gp-color-text-muted);
+}
+
+@media screen and (min-width: 48rem) {
+  .folderStatsPill {
+    display: inline-flex;
+    align-items: center;
+  }
+}
+
+.chevronBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--gp-size-28);
+  height: var(--gp-size-28);
+  border-radius: var(--gp-border-radius-small);
+  background-color: var(--gp-color-canvas-subtle);
+  color: var(--gp-color-text-default);
+}
+
+.chevronIcon {
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.folderHeaderBtn:hover .chevronIcon:not(.chevronIconOpen) {
+  transform: translateX(2px);
+}
+
+.chevronIconOpen {
+  transform: rotate(90deg);
+}
+
+.folderCollapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 200ms ease;
+}
+
+.folderCollapseOpen {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.folderCollapseInner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.folderBody {
+  border-block-start: var(--gp-border-width-thin) solid var(--gp-color-border-subtle);
+  background-color: var(--gp-color-canvas-muted);
+  padding: var(--gp-size-16) var(--gp-size-24) var(--gp-size-24);
+}
+
+.modulesList {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border: var(--gp-border-width-thin) solid var(--gp-color-border-muted);
+  border-radius: 10px;
+  background-color: var(--gp-color-canvas-default);
+  overflow: hidden;
+}
+
+.moduleRow {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gp-size-8);
+  padding: var(--gp-size-16);
+  border: 0;
+  border-radius: 0;
+  border-block-start: var(--gp-border-width-thin) solid var(--gp-color-border-muted);
+  background-color: var(--gp-color-canvas-default);
+  text-decoration: none;
+  color: inherit;
+  transition: background-color 160ms ease;
+}
+
+.moduleRow:first-child {
+  border-block-start: 0;
+}
+
+.moduleRow:hover {
+  background-color: var(--app-accent-10);
+}
+
+@media screen and (min-width: 48rem) {
+  .moduleRow {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .moduleMain {
+    padding-inline-end: var(--gp-size-24);
+  }
+}
+
+.moduleLeft {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--gp-size-12);
+  flex: 1;
+  min-width: 0;
+}
+
+.moduleStepBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--gp-size-28);
+  height: var(--gp-size-28);
+  border-radius: var(--gp-border-radius-full);
+  border: var(--gp-border-width-thin) solid var(--app-accent-border);
+  background-color: var(--app-accent-20);
+  color: var(--app-accent-ink);
+  font-family: var(--gp-font-stack-monospace);
+  font-size: 0.75rem;
+  font-weight: var(--gp-text-weight-semibold);
+  flex-shrink: 0;
+  margin-block-start: 1px;
+  transition: background-color 160ms ease;
+}
+
+.moduleRow:hover .moduleStepBadge {
+  background-color: var(--app-accent-85);
+}
+
+.moduleMain {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.moduleTitle {
+  font-family: var(--gp-heading-font-family);
+  font-size: var(--gp-text-size-200);
+  font-weight: var(--gp-text-weight-semibold);
+  color: var(--gp-color-text-default);
+}
+
+.moduleDescription {
+  max-width: 52ch;
+}
+
+.moduleRight {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gp-size-8);
+  flex-shrink: 0;
+  font-family: var(--gp-font-stack-monospace);
+  font-size: 0.75rem;
+  color: var(--gp-color-text-muted);
+}
+
+.moduleArrow {
+  transition: transform 160ms ease;
+}
+
+.moduleRow:hover .moduleArrow {
+  transform: translateX(3px);
+}
+
+.emptyCard {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--gp-size-12);
+}
+
+.roadmapCard {
+  min-width: 0;
+}
+
+.roadmapBox {
+  overflow: hidden;
+}
+
+@media screen and (min-width: 64rem) {
+  .roadmapCard {
+    position: sticky;
+    top: var(--gp-size-24);
+  }
+}
+
+.roadmapHeader {
+  padding: var(--gp-size-16) var(--gp-size-20);
+  border-block-end: var(--gp-border-width-thin) solid var(--gp-color-border-muted);
+  background-color: var(--gp-color-canvas-muted);
+}
+
+.roadmapBody {
+  padding: var(--gp-size-20);
+}
+
+.roadmapTrackBtn {
+  display: block;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  font-family: var(--gp-heading-font-family);
+  font-size: var(--gp-text-size-100);
+  font-weight: var(--gp-text-weight-semibold);
+  color: var(--gp-color-text-default);
+}
+
+.roadmapTrackBtn:hover {
+  text-decoration: underline;
+}
+
+.roadmapModules {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-block-start: var(--gp-size-6);
+}
+
+.roadmapModuleLink {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gp-size-8);
+  padding: 5px var(--gp-size-8);
+  border-radius: var(--gp-border-radius-small);
+  font-size: 0.8125rem;
+  text-decoration: none !important;
+  color: var(--gp-color-text-muted) !important;
+  transition: background-color 140ms ease;
+}
+
+.roadmapModuleLink:hover {
+  background-color: var(--app-accent-20);
+  color: var(--app-accent-ink) !important;
+}
+
+.roadmapModuleTime {
+  font-family: var(--gp-font-stack-monospace);
+  font-size: 0.6875rem;
+  flex-shrink: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .folderCard,
+  .folderHeaderBtn,
+  .folderIconBadge,
+  .chevronIcon,
+  .folderCollapse,
+  .moduleRow,
+  .moduleStepBadge,
+  .moduleArrow,
+  .roadmapModuleLink {
+    transition: none;
+  }
+}

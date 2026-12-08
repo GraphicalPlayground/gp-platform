@@ -1,0 +1,17 @@
+{
+  "id": "lesson-vectors-and-basis",
+  "slug": "vectors-and-basis",
+  "title": "Vectors, Magnitudes & Basis Axes",
+  "order": 1,
+  "estimatedMinutes": 20,
+  "difficulty": "beginner",
+  "tags": ["Math", "Linear Algebra", "Vectors", "C++23"],
+  "summary": "Build geometric intuition for 3D direction, displacement, normalization, and orthonormal basis frames.",
+  "status": "completed",
+  "resume": "## Lesson Overview\n\nEvery position, surface normal, velocity, and light ray in a 3D engine starts as a **vector**. Rather than treating a `vec3` as three isolated floats, this lesson frames vectors as geometric arrows anchored to a chosen **basis**.\n\n### What You Will Learn\n\n- Distinguish **positions** (points in space) from **directions** (free displacements).\n- Compute vector **magnitude** and safely **normalize** directions without dividing by zero.\n- Construct an **orthonormal basis** (`right`, `up`, `forward`) to orient cameras and local object frames.\n\n### Engine Reference\n\nIn `gp-engine`, the math module avoids opaque third-party wrappers so every operation maps cleanly to SIMD-friendly memory layouts:\n\n```cpp\nstruct Vec3 {\n  float x, y, z;\n\n  constexpr float length_sq() const noexcept { return x * x + y * y + z * z; }\n};\n```\n\n> **Placeholder Note:** This résumé is loaded directly from `vectors-and-basis.json` via its `resume` field and will connect to interactive visualizer checkpoints once the curriculum JSON bundle is finalized.",
+  "resources": [
+    { "label": "Foundations of Game Engine Development, Vol. 1 - Ch. 1", "type": "reference" },
+    { "label": "gp-engine / math / vec3.hpp", "type": "repo", "url": "https://github.com/GraphicalPlayground" },
+    { "label": "Coordinate Systems Guide", "type": "doc", "url": "https://docs.graphical-playground.com" }
+  ]
+}

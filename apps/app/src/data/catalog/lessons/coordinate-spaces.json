@@ -1,0 +1,20 @@
+{
+  "id": "lesson-coordinate-spaces",
+  "slug": "coordinate-spaces",
+  "title": "Local, World, View & Clip Spaces",
+  "order": 3,
+  "estimatedMinutes": 30,
+  "difficulty": "beginner",
+  "tags": ["Math", "Pipeline", "Vulkan", "Spaces"],
+  "summary": "Trace how a vertex travels from mesh-local coordinates into Vulkan clip space and screen pixels.",
+  "status": "available",
+  "resume": "## Lesson Overview\n\nA 3D mesh never arrives on screen in a single coordinate system. Instead, vertices pass through a deliberate sequence of **coordinate spaces**, each simplifying a different engine responsibility.\n\n### The Space Chain\n\n- **Model (Local) Space:** Author geometry around its own origin for instancing and animation.\n- **World Space:** Place meshes, lights, and physics volumes into a shared scene.\n- **View (Camera) Space:** Re-center the world around the eye so frustum culling becomes trivial.\n- **Clip & NDC Space:** Apply perspective division while respecting Vulkan's `[0, 1]` depth range.\n\n```cpp\nconst Mat4 mvp = camera.projection() * camera.view() * entity.world_transform();\n```\n\n> **Placeholder Note:** Loaded from `coordinate-spaces.json` (`resume` field). Full interactive space-inspector exercises will be wired in the next milestone.",
+  "resources": [
+    {
+      "label": "Vulkan NDC & Y-Flip Specification Notes",
+      "type": "doc",
+      "url": "https://docs.graphical-playground.com"
+    },
+    { "label": "Game Engine Architecture - Ch. 11 Rendering Engine", "type": "reference" }
+  ]
+}
